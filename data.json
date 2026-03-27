@@ -1,0 +1,85 @@
+{
+  "testuser": {
+    "password": "1234",
+    "data": {
+      "user": {
+        "name": "Test",
+        "age": 20,
+        "currency": "₹",
+        "avatar": "🦋",
+        "budget": 5000,
+        "xp": 165,
+        "streak": 1,
+        "lastLog": "Fri Mar 27 2026",
+        "badges": {
+          "firstsave": true,
+          "nospend": false,
+          "budgetmaster": true,
+          "streak7": false,
+          "moneymaster": false,
+          "saver100": false
+        }
+      },
+      "expenses": [
+        {
+          "id": 1774601304296,
+          "amount": 100,
+          "cat": "Food",
+          "note": "",
+          "date": "27 Mar"
+        }
+      ],
+      "onboarded": true
+    }
+  },
+  "Meet patil": {
+    "password": ",mwuweiiue",
+    "data": {
+      "user": {
+        "name": "sanvi patil",
+        "age": 22,
+        "currency": "₹",
+        "avatar": "🦋",
+        "budget": 2000,
+        "xp": 0,
+        "streak": 0,
+        "lastLog": "",
+        "badges": {
+          "firstsave": false,
+          "nospend": false,
+          "budgetmaster": false,
+          "streak7": false,
+          "moneymaster": false,
+          "saver100": false
+        }
+      },
+      "expenses": [],
+      "onboarded": true
+    }
+  },
+  "suyash salunkhe": {
+    "password": "oaeoieejk",
+    "data": {
+      "user": {
+        "name": "meet patil",
+        "age": 18,
+        "currency": "₹",
+        "avatar": "🦋",
+        "budget": 2000,
+        "xp": 0,
+        "streak": 0,
+        "lastLog": "",
+        "badges": {
+          "firstsave": false,
+          "nospend": false,
+          "budgetmaster": false,
+          "streak7": false,
+          "moneymaster": false,
+          "saver100": false
+        }
+      },
+      "expenses": [],
+      "onboarded": true
+    }
+  }
+}

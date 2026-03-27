@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WealthQuest — Mindful Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="root">
+  <!-- Animated background orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <!-- ============================================
+       LOGIN SCREEN
+  ============================================ -->
+  <div id="login-screen" class="screen active">
+    <div class="ob-step-wrap">
+      <div class="ob-brand">
+        <span class="ob-mark">✦</span>
+        <div class="ob-title">Wealth<span>Quest</span></div>
+        <div class="ob-tagline">Secure your financial future</div>
+      </div>
+      <div class="ob-card">
+        <div class="ob-h2">Welcome Back</div>
+        <div class="ob-sub">Access your personal wealth journey.</div>
+        <div class="field">
+          <label>Username</label>
+          <input id="login-user" type="text" placeholder="e.g. arjun_saver" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="login-pass" type="password" placeholder="••••••••" />
+        </div>
+        <div id="login-err" style="color:var(--rose);font-size:12px;text-align:center;margin-bottom:12px;height:15px;"></div>
+        <button class="btn" onclick="handleLogin()">Log In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ONBOARDING
+  ============================================ -->
+  <div id="ob" class="screen">
+
+    <!-- Step 1: Name & Age -->
+    <div id="ob-s1" class="ob-step-wrap">
+      <div class="ob-brand">
+        <span class="ob-mark">✦</span>
+        <div class="ob-title">Wealth<span>Quest</span></div>
+        <div class="ob-tagline">A mindful approach to money</div>
+      </div>
+      <div class="ob-card">
+        <span class="step-pill">Step 1 of 3</span>
+        <div class="ob-h2">Let's get acquainted</div>
+        <div class="ob-sub">Your financial journey begins with knowing yourself.</div>
+        <div class="field">
+          <label>Your Name</label>
+          <input id="ob-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>Your Age</label>
+          <input id="ob-age" type="number" placeholder="e.g. 24" min="13" max="99" />
+        </div>
+        <button class="btn" onclick="obStep1()">Continue →</button>
+      </div>
+      <div class="ob-dots">
+        <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: Budget -->
+    <div id="ob-s2" class="ob-step-wrap" style="display:none">
+      <div class="ob-brand">
+        <span class="ob-mark">◈</span>
+        <div class="ob-title">Set Your <span>Limit</span></div>
+        <div class="ob-tagline">Clarity brings freedom</div>
+      </div>
+      <div class="ob-card">
+        <span class="step-pill">Step 2 of 3</span>
+        <div class="ob-h2">Monthly Budget</div>
+        <div class="ob-sub">How much are you planning to spend this month?</div>
+        <div class="field">
+          <label>Budget Amount</label>
+          <input id="ob-budget" type="number" placeholder="e.g. 15000" min="100" />
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <select id="ob-cur">
+            <option value="₹">₹ Indian Rupee (INR)</option>
+            <option value="$">$ US Dollar (USD)</option>
+            <option value="€">€ Euro (EUR)</option>
+            <option value="£">£ British Pound (GBP)</option>
+          </select>
+        </div>
+        <button class="btn" onclick="obStep2()">Continue →</button>
+      </div>
+      <div class="ob-dots">
+        <div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Avatar -->
+    <div id="ob-s3" class="ob-step-wrap" style="display:none">
+      <div class="ob-brand">
+        <span class="ob-mark">❧</span>
+        <div class="ob-title">Your <span>Spirit</span></div>
+        <div class="ob-tagline">Choose your companion</div>
+      </div>
+      <div class="ob-card">
+        <span class="step-pill">Step 3 of 3</span>
+        <div class="ob-h2">Pick an Avatar</div>
+        <div class="ob-sub">Your avatar reflects your financial mood.</div>
+        <div class="av-grid">
+          <div class="av-opt sel" data-e="🦋" onclick="selAv(this)">🦋</div>
+          <div class="av-opt" data-e="🦊" onclick="selAv(this)">🦊</div>
+          <div class="av-opt" data-e="🌿" onclick="selAv(this)">🌿</div>
+          <div class="av-opt" data-e="🦅" onclick="selAv(this)">🦅</div>
+          <div class="av-opt" data-e="🐢" onclick="selAv(this)">🐢</div>
+          <div class="av-opt" data-e="🌻" onclick="selAv(this)">🌻</div>
+          <div class="av-opt" data-e="🦁" onclick="selAv(this)">🦁</div>
+          <div class="av-opt" data-e="🐺" onclick="selAv(this)">🐺</div>
+        </div>
+        <button class="btn" onclick="obFinish()">✦ Begin My Quest</button>
+      </div>
+      <div class="ob-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+      </div>
+    </div>
+
+  </div><!-- /#ob -->
+
+  <!-- ============================================
+       MAIN APP SHELL
+  ============================================ -->
+  <div id="app-shell" class="screen" style="display:none">
+
+    <!-- STICKY HEADER -->
+    <div id="hdr">
+      <div class="hdr-top">
+        <div class="hdr-l">
+          <div class="av-chip" id="hdr-av">🦋</div>
+          <div>
+            <span class="hdr-name" id="hdr-name">Player</span> <a href="#" onclick="handleLogout(event)" style="color:var(--rose);font-size:11px;text-decoration:none;margin-left:6px;">Logout</a>
+            <span class="hdr-lvl" id="hdr-lvl">✦ Beginner Saver</span>
+          </div>
+        </div>
+        <div class="streak-badge">🔥 <span id="streak">0</span></div>
+      </div>
+      <!-- XP Progress -->
+      <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      <div class="xp-lbs">
+        <span><strong id="xp-now">0</strong> XP</span>
+        <span id="xp-next">200 to level up</span>
+      </div>
+    </div>
+
+    <!-- ── TAB: HOME / OVERVIEW ── -->
+    <div class="tab on" id="tab-home">
+
+      <!-- Hero Budget Card -->
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-lbl">Remaining This Month</div>
+            <div class="hero-amt">
+              <span class="hero-cur" id="h-cur">₹</span><span id="h-rem">0</span>
+            </div>
+          </div>
+          <div class="react-av" id="react-av">🌿</div>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+        <div class="prog-lbs">
+          <span id="lbl-sp">Spent: ₹0</span>
+          <span id="lbl-bu">Budget: ₹0</span>
+        </div>
+      </div>
+
+      <!-- Mini Stats Row -->
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="st-ico">💸</div>
+          <div class="st-val r" id="s-spent">₹0</div>
+          <div class="st-lbl">Spent</div>
+        </div>
+        <div class="stat-tile">
+          <div class="st-ico">📋</div>
+          <div class="st-val" id="s-cnt">0</div>
+          <div class="st-lbl">Entries</div>
+        </div>
+        <div class="stat-tile">
+          <div class="st-ico">✦</div>
+          <div class="st-val g" id="s-xp">0</div>
+          <div class="st-lbl">XP</div>
+        </div>
+      </div>
+
+      <!-- Chart moved to Analytics Tab -->
+
+      <!-- Smart Insights -->
+      <div class="loose-title">Smart Insights</div>
+      <div id="insights"></div>
+
+      <!-- Settings trigger -->
+      <button class="settings-btn" onclick="openModal()">
+        ⚙ Update Budget · Reset Month
+      </button>
+
+      <div style="height:16px"></div>
+    </div><!-- /#tab-home -->
+
+    <!-- ── TAB: EXPENSES ── -->
+    <div class="tab" id="tab-expenses">
+
+      <div class="add-card">
+        <div class="add-title">Add Expense</div>
+        <div class="amt-row">
+          <span class="cur-sym" id="cur-sym">₹</span>
+          <input class="amt-input" id="exp-amt" type="number" placeholder="0.00" min="0" step="0.01" />
+        </div>
+        <!-- Category Pills -->
+        <div class="cat-pills" id="cat-pills">
+          <button class="cat-pill sel" data-c="Food"     onclick="selCat(this)">🍛 Food</button>
+          <button class="cat-pill"     data-c="Travel"   onclick="selCat(this)">🚗 Travel</button>
+          <button class="cat-pill"     data-c="Shopping" onclick="selCat(this)">🛍 Shopping</button>
+          <button class="cat-pill"     data-c="Bills"    onclick="selCat(this)">⚡ Bills</button>
+          <button class="cat-pill"     data-c="Health"   onclick="selCat(this)">💊 Health</button>
+          <button class="cat-pill"     data-c="Fun"      onclick="selCat(this)">🎲 Fun</button>
+          <button class="cat-pill"     data-c="Study"    onclick="selCat(this)">📖 Study</button>
+          <button class="cat-pill"     data-c="Other"    onclick="selCat(this)">📦 Other</button>
+        </div>
+        <textarea class="note-inp" id="exp-note" placeholder="Note (optional)..." rows="2"></textarea>
+        <button class="btn" onclick="addExpense()">Record Expense</button>
+      </div>
+
+      <div class="loose-title">Recent Expenses</div>
+      <div id="exp-list"></div>
+      <div style="height:16px"></div>
+
+    </div><!-- /#tab-expenses -->
+
+    <!-- ── TAB: QUESTS / ACHIEVEMENTS ── -->
+    <div class="tab" id="tab-achieve">
+
+      <!-- Level Hero Card -->
+      <div class="lvl-hero">
+        <span class="lvl-av" id="a-av">🦋</span>
+        <div class="lvl-name" id="a-lvl">Beginner Saver</div>
+        <div class="lvl-sub" id="a-sub">Keep logging to level up!</div>
+      </div>
+
+      <!-- Achievement Stats -->
+      <div class="ach-stats">
+        <div class="ach-s">
+          <div class="ach-val" id="a-xp">0</div>
+          <div class="ach-lbl">XP Earned</div>
+        </div>
+        <div class="ach-s">
+          <div class="ach-val" id="a-st">0🔥</div>
+          <div class="ach-lbl">Day Streak</div>
+        </div>
+        <div class="ach-s">
+          <div class="ach-val" id="a-sv">₹0</div>
+          <div class="ach-lbl">Saved</div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="loose-title">Badges</div>
+      <div class="badges-grid">
+        <div class="badge-card" id="bd-firstsave">
+          <span class="badge-ico">💎</span>
+          <div class="badge-nm">First Entry</div>
+          <div class="badge-ds">Log your first expense</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+        <div class="badge-card" id="bd-nospend">
+          <span class="badge-ico">☀️</span>
+          <div class="badge-nm">Zero Day</div>
+          <div class="badge-ds">A day with no spending</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+        <div class="badge-card" id="bd-budgetmaster">
+          <span class="badge-ico">🏺</span>
+          <div class="badge-nm">Budget Keeper</div>
+          <div class="badge-ds">Stay under budget</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+        <div class="badge-card" id="bd-streak7">
+          <span class="badge-ico">🔥</span>
+          <div class="badge-nm">7-Day Streak</div>
+          <div class="badge-ds">Log 7 days in a row</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+        <div class="badge-card" id="bd-moneymaster">
+          <span class="badge-ico">👑</span>
+          <div class="badge-nm">Money Master</div>
+          <div class="badge-ds">Reach 500 XP</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+        <div class="badge-card" id="bd-saver100">
+          <span class="badge-ico">🌱</span>
+          <div class="badge-nm">Prolific Logger</div>
+          <div class="badge-ds">Log 10+ expenses</div>
+          <div class="badge-earned-lbl">✓ Earned</div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+    </div><!-- /#tab-achieve -->
+
+    <!-- ── TAB: ANALYTICS ── -->
+    <div class="tab" id="tab-analytics">
+      <!-- Donut Chart -->
+      <div class="sec-card">
+        <div class="sec-hdr">
+          <div class="sec-title">Spending Breakdown</div>
+          <span class="sec-tag" id="pct-tag">0% used</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="pieChart"></canvas>
+          <div class="chart-center">
+            <div class="chart-pct" id="c-pct">0%</div>
+            <div class="chart-sub">of budget</div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="loose-title">Spending History</div>
+      <div class="sec-card">
+        <div class="chart-wrap" style="height: 220px;">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="loose-title">Savings Guide</div>
+      <div id="savings-guide"></div>
+      
+      <div style="height:16px"></div>
+    </div><!-- /#tab-analytics -->
+
+    <!-- BOTTOM NAVIGATION -->
+    <div id="nav">
+      <div class="nav-row">
+        <button class="nb on"  onclick="switchTab('home',this)">
+          <span class="nb-icon">◉</span>Overview
+        </button>
+        <button class="nb" onclick="switchTab('expenses',this)">
+          <span class="nb-icon">✦</span>Expenses
+        </button>
+        <button class="nb" onclick="switchTab('analytics',this)">
+          <span class="nb-icon">📈</span>Analytics
+        </button>
+        <button class="nb" onclick="switchTab('achieve',this)">
+          <span class="nb-icon">❧</span>Quests
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /#app-shell -->
+
+  <!-- BUDGET / RESET MODAL -->
+  <div class="modal-bg" id="modal">
+    <div class="modal-box">
+      <div class="modal-title">Update Settings</div>
+      <div class="modal-sub">Adjust your budget or start fresh for a new month.</div>
+      <div class="field">
+        <label>New Monthly Budget</label>
+        <input id="new-budget" type="number" placeholder="Enter amount" min="100" />
+      </div>
+      <div class="modal-row">
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn" style="flex:1;padding:13px;" onclick="updateBudget()">Save</button>
+      </div>
+      <button class="btn-reset" onclick="resetMonth()">↺ Reset Month & Clear Data</button>
+    </div>
+  </div>
+
+</div><!-- /#root -->
+
+<script src="script.js"></script>
+</body>
+</html>
